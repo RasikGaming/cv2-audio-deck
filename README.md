@@ -2,8 +2,8 @@
 
 **Components V2 animated music deck UI kit, zero-CDN hex theme generator, and SHA-256 Application Emoji sync for `discord.py >= 2.7.1`.**
 
-[![PyPI](https://img.shields.io/pypi/v/cv2-audio-deck.svg?cacheSeconds=300&v=1)](https://pypi.org/project/cv2-audio-deck/)
-[![CI](https://github.com/RasikGaming/cv2-audio-deck/actions/workflows/ci.yml/badge.svg?v=1)](https://github.com/RasikGaming/cv2-audio-deck/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/cv2-audio-deck.svg?cacheSeconds=300&v=1?cacheSeconds=300&v=1)](https://pypi.org/project/cv2-audio-deck/)
+[![CI](https://github.com/RasikGaming/cv2-audio-deck/actions/workflows/ci.yml/badge.svg?v=1?v=1)](https://github.com/RasikGaming/cv2-audio-deck/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](pyproject.toml)
 
