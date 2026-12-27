@@ -11,7 +11,7 @@ from .assets import (
 from .theme import EQ_FRAMES, DeckTheme, color_dot_for_hex, format_time, parse_hex_color, render_scrub_bar
 from .views import AudioDeckView, DSPPreset, DeckCard, DeckState, QueueFinishedCard
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 __all__ = [
     "__version__",
     "EQ_FRAMES",
