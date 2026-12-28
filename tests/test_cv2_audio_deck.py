@@ -58,3 +58,30 @@ def test_components_v2_serialization(tmp_path):
 
     card = DeckCard(th, "Saved", "Track info", link_buttons=[("Open", "https://example.com")])
     assert card.children[0].accent_colour == discord.Color(0xFF344E)
+
+
+def _component_tree(component):
+    """Yield a Discord component and all nested children for limit checks."""
+    yield component
+    for child in getattr(component, "children", ()):  # LayoutView and Container expose children.
+        yield from _component_tree(child)
+
+
+def test_components_stay_within_discord_limits(tmp_path):
+    async def noop(_i, _a, _v):
+        return None
+
+    theme = DeckTheme(name="LimitCheck", hex_color="#00E5FF", asset_theme="limit-check")
+    state = DeckState(title="Track", artist="Artist", duration=180.0, position=30.0)
+    views = (
+        AudioDeckView(theme=theme, state=state, on_action=noop, assets_dir=str(tmp_path)),
+        QueueFinishedCard(theme=theme, on_action=noop, assets_dir=str(tmp_path)),
+        DeckCard(theme, "Title", "Body", link_buttons=[("Open", "https://example.com")]),
+    )
+
+    for view in views:
+        components = list(_component_tree(view))
+        assert len(components) <= 40
+        for row in (c for c in components if isinstance(c, discord.ui.ActionRow)):
+            buttons = [child for child in row.children if isinstance(child, discord.ui.Button)]
+            assert len(buttons) <= 5
